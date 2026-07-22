@@ -1,0 +1,16 @@
+package com.example.cafefinder.presentation.ui
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import com.example.cafefinder.presentation.viewmodel.CafeViewModel
+
+@Composable
+fun WorkLogScreen(viewModel: CafeViewModel) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text("Work Log Screen")
+    }
+}
