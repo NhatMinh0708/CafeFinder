@@ -65,6 +65,10 @@ dependencies {
 
     implementation("androidx.navigation:navigation-compose:2.8.3")
 
-    // Material Icons mở rộng (AccessTime, Map, v.v.)
+
     implementation("androidx.compose.material:material-icons-extended")
+
+    implementation("com.google.maps.android:maps-compose:4.3.3")
+
+    implementation("com.google.android.gms:play-services-maps:18.2.0")
 }

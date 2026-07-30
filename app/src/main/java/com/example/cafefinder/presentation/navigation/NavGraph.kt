@@ -25,6 +25,8 @@ import androidx.navigation.navArgument
 import com.example.cafefinder.presentation.ui.DetailScreen
 import com.example.cafefinder.presentation.ui.ListScreen
 import com.example.cafefinder.presentation.ui.MapScreen
+import com.example.cafefinder.presentation.ui.ProfileScreen
+import com.example.cafefinder.presentation.ui.SplashScreen
 import com.example.cafefinder.presentation.ui.WorkLogScreen
 import com.example.cafefinder.presentation.viewmodel.CafeViewModel
 
@@ -51,7 +53,7 @@ fun CafeNavGraph(navController: NavHostController = rememberNavController()) {
                 NavigationBar {
                     bottomScreens.forEach { screen ->
                         NavigationBarItem(
-                            icon = { Icon(screen.icon, contentDescription = screen.label) },
+                            icon = { Icon(screen.icon, contentDescription = null) },
                             label = { Text(screen.label) },
                             selected = currentDest?.hierarchy?.any { it.route == screen.route } == true,
                             onClick = {
@@ -69,9 +71,12 @@ fun CafeNavGraph(navController: NavHostController = rememberNavController()) {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Screen.Map.route,
+            startDestination = "splash",
             modifier = Modifier.padding(innerPadding)
         ) {
+            composable("splash") {
+                SplashScreen(navController = navController)
+            }
             composable(Screen.Map.route) {
                 MapScreen(viewModel = viewModel, onCafeClick = { id ->
                     navController.navigate("detail/$id")
@@ -93,18 +98,8 @@ fun CafeNavGraph(navController: NavHostController = rememberNavController()) {
                 WorkLogScreen(viewModel = viewModel)
             }
             composable(Screen.Profile.route) {
-                ProfilePlaceholder()
+                ProfileScreen(viewModel = viewModel)
             }
         }
-    }
-}
-
-@Composable
-fun ProfilePlaceholder() {
-    androidx.compose.foundation.layout.Box(
-        modifier = androidx.compose.ui.Modifier.fillMaxSize(),
-        contentAlignment = androidx.compose.ui.Alignment.Center
-    ) {
-        Text("Profile — coming soon")
     }
 }
